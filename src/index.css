@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import 'react-datepicker/dist/react-datepicker.css';
+
+@layer base {
+  * {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .title-font {
+    font-family: 'Fredoka One', cursive;
+  }
+}
+
+@layer components {
+  .btn-pawtravel {
+    @apply px-6 py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 active:scale-95 shadow-lg hover:shadow-xl;
+  }
+  
+  .card-pawtravel {
+    @apply rounded-3xl backdrop-blur-sm bg-white/10 border border-white/20 shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-2;
+  }
+  
+  .glass-effect {
+    @apply backdrop-blur-md bg-white/20 border border-white/30;
+  }
+}
+
+/* Animazione personalizzata */
+@keyframes slideInFromLeft {
+  0% { transform: translateX(-100%); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+.slide-in-left {
+  animation: slideInFromLeft 0.5s ease-out;
+}
+
+/* Stile personalizzato per il datepicker */
+.react-datepicker-wrapper {
+  width: 100%;
+}
+
+.react-datepicker__input-container input {
+  @apply w-full p-3 rounded-xl border-2 border-white/30 bg-white/10 backdrop-blur-sm text-gray-800 placeholder-gray-500 focus:border-coral focus:outline-none transition-colors;
+}
+
+/* Stile per le notifiche toast */
+.toast-success {
+  @apply bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg;
+}
+
+.toast-error {
+  @apply bg-red-500 text-white px-4 py-2 rounded-lg shadow-lg;
+}
+
+/* Scrollbar personalizzata */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255,107,107,0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,107,107,0.8);
+}
